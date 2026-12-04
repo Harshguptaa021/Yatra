@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yatraa | Plan Smarter. Travel Better.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/yatraa-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow"><i data-lucide="route"></i>Plan Smarter. Travel Better.</p>
+        <h1 class="hero-title">Your Next Adventure <em>Starts Here.</em></h1>
+        <p class="hero-lead">From the first train to your last sunset, plan every part of your journey with Yatraa.</p>
+
+        <div class="preset-bar" id="presetBar"></div>
+
+        <div id="planner-section">
+          <form class="planner-card" id="tripPlannerForm" novalidate>
+            <label class="field-box">
+              <span class="field-label"><i data-lucide="map-pin"></i>From</span>
+              <input type="text" name="origin" list="cityDatalist" placeholder="e.g. Bhopal" autocomplete="off">
+            </label>
+            <label class="field-box">
+              <span class="field-label"><i data-lucide="navigation"></i>Destination</span>
+              <input type="text" name="destination" list="destDatalist" placeholder="Where to?" autocomplete="off">
+              <small class="field-hint" id="destinationHint"></small>
+            </label>
+            <label class="field-box">
+              <span class="field-label"><i data-lucide="calendar"></i>Departure</span>
+              <input type="date" name="departureDate">
+            </label>
+            <label class="field-box">
+              <span class="field-label"><i data-lucide="calendar-check"></i>Return</span>
+              <input type="date" name="returnDate">
+            </label>
+            <label class="field-box">
+              <span class="field-label"><i data-lucide="users"></i>Travellers</span>
+              <input type="number" name="travellers" min="1" max="15" value="2">
+            </label>
+            <label class="field-box">
+              <span class="field-label"><i data-lucide="wallet"></i>Total Budget (₹)</span>
+              <input type="number" name="budgetInput" min="1" step="100" placeholder="16000">
+            </label>
+            <fieldset class="budget-scope">
+              <legend>Budget applies to:</legend>
+              <label class="scope-option"><input type="radio" name="budgetScope" value="group" checked><span>Whole group</span></label>
+              <label class="scope-option"><input type="radio" name="budgetScope" value="per_person"><span>Per person</span></label>
+            </fieldset>
+            <button type="submit" class="btn planner-submit"><span>Create My Travel Plan</span><i data-lucide="arrow-right"></i></button>
+            <div class="form-errors" id="plannerErrors" role="alert"></div>
+          </form>
+        </div>
+
+        <div class="draft-banner" id="draftBanner" hidden></div>
+        <datalist id="cityDatalist"></datalist>
+        <datalist id="destDatalist"></datalist>
+      </div>
+    </section>
+
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Trending Destinations</p>
+            <h2>Where will you go next?</h2>
+            <p class="section-sub">Curated Indian destinations with indicative daily budgets, ideal seasons, and full day-by-day planning.</p>
+          </div>
+          <div class="rail-controls">
+            <a href="explore.html" class="btn btn-secondary btn-sm">Explore All 20</a>
+            <button type="button" class="icon-btn" id="railPrev" aria-label="Scroll left"><i data-lucide="arrow-left"></i></button>
+            <button type="button" class="icon-btn" id="railNext" aria-label="Scroll right"><i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+        <div class="filter-chips" id="destinationChips" role="tablist"></div>
+      </div>
+      <div class="destination-rail" id="destinationRail" tabindex="0"></div>
+    </section>
+
+    <section class="section section-alt" id="experiences">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Explore India by Experience</p>
+            <h2>Choose the rhythm of your trip.</h2>
+          </div>
+        </div>
+        <div class="experience-grid" id="experienceGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <p class="eyebrow">How Yatraa Works</p>
+        <h2>One connected roadmap, not ten open tabs.</h2>
+        <ol class="workflow-grid">
+          <li class="workflow-step"><div class="step-icon"><i data-lucide="calendar-days"></i></div><span class="step-num">STEP 01</span><h3>Set Route &amp; Budget Mode</h3><p>Define origin, destination, dates, and whole-group vs. per-person budget clearly.</p></li>
+          <li class="workflow-step"><div class="step-icon"><i data-lucide="train-front"></i></div><span class="step-num">STEP 02</span><h3>Compare Intercity Travel</h3><p>Compare train, bus, and flight estimates with boarding/arrival hubs and search links.</p></li>
+          <li class="workflow-step"><div class="step-icon"><i data-lucide="hotel"></i></div><span class="step-num">STEP 03</span><h3>Transfers, Stays &amp; Bikes</h3><p>Plan station-to-hotel transfers, pick stay tiers, and calculate daily scooter rentals.</p></li>
+          <li class="workflow-step"><div class="step-icon"><i data-lucide="map"></i></div><span class="step-num">STEP 04</span><h3>Location-Aware Itinerary</h3><p>Follow clustered daily schedules, local food guides, maps, and live budget tracking.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <p class="eyebrow">Why Plan With Yatraa</p>
+        <h2>Built for real-world execution.</h2>
+        <div class="pillars-grid">
+          <article class="pillar-card"><i data-lucide="shield-check" style="color:var(--accent-secondary);"></i><h3>Budget-First Integrity</h3><p>Every transport choice, hotel night, scooter rental, and meal feeds one live budget—and auto-optimizes when tight.</p></article>
+          <article class="pillar-card"><i data-lucide="compass" style="color:var(--accent-primary);"></i><h3>Door-to-Door Continuity</h3><p>Covers arrival stations, last-mile hotel transfers, local bike rentals, and return departures.</p></article>
+          <article class="pillar-card"><i data-lucide="badge-info" style="color:var(--accent-warm);"></i><h3>Transparent Data Labels</h3><p>Never fakes train numbers, seat counts, or live inventory. Clearly badges LIVE, CURATED, and ESTIMATE data.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  
+  <script src="js/storage.js" defer></script>
+  <script src="js/images.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/transport.js" defer></script>
+  <script src="js/hotels.js" defer></script>
+  <script src="js/rentals.js" defer></script>
+  <script src="js/itinerary.js" defer></script>
+  <script src="js/budget.js" defer></script>
+  <script src="js/food.js" defer></script>
+  <script src="js/maps.js" defer></script>
+  <script src="js/weather.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+  <script src="js/trip-form.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

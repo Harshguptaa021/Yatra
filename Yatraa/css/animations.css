@@ -1,0 +1,34 @@
+@keyframes heroZoom {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes skeletonSweep {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.media-frame:not(.loaded) {
+  background: linear-gradient(110deg, #151E2C 30%, #1F2D42 50%, #151E2C 70%);
+  background-size: 200% 100%;
+  animation: skeletonSweep 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-media img.active {
+    transform: none !important;
+  }
+}

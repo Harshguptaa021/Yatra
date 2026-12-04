@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan My Trip | Yatraa</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/yatraa-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-page="planner">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-header" id="plannerRouteSummary" style="margin-bottom:18px;"></div>
+        <div class="preset-bar" id="presetBar"></div>
+        <form class="planner-card" id="tripPlannerForm" data-redirect="planner" novalidate>
+          <label class="field-box"><span class="field-label"><i data-lucide="map-pin"></i>From</span><input type="text" name="origin" list="cityDatalist" placeholder="Bhopal"></label>
+          <label class="field-box"><span class="field-label"><i data-lucide="navigation"></i>Destination</span><input type="text" name="destination" list="destDatalist" placeholder="Jaipur"><small class="field-hint" id="destinationHint"></small></label>
+          <label class="field-box"><span class="field-label"><i data-lucide="calendar"></i>Departure</span><input type="date" name="departureDate"></label>
+          <label class="field-box"><span class="field-label"><i data-lucide="calendar-check"></i>Return</span><input type="date" name="returnDate"></label>
+          <label class="field-box"><span class="field-label"><i data-lucide="users"></i>Travellers</span><input type="number" name="travellers" min="1" max="15" value="2"></label>
+          <label class="field-box"><span class="field-label"><i data-lucide="wallet"></i>Budget (₹)</span><input type="number" name="budgetInput" min="1" step="100"></label>
+          <fieldset class="budget-scope">
+            <legend>Budget applies to:</legend>
+            <label class="scope-option"><input type="radio" name="budgetScope" value="group" checked><span>Whole group</span></label>
+            <label class="scope-option"><input type="radio" name="budgetScope" value="per_person"><span>Per person</span></label>
+          </fieldset>
+          <button type="submit" class="btn planner-submit"><span>Update Trip Parameters</span><i data-lucide="refresh-cw"></i></button>
+          <div class="form-errors" id="plannerErrors" role="alert"></div>
+        </form>
+        <datalist id="cityDatalist"></datalist>
+        <datalist id="destDatalist"></datalist>
+      </div>
+    </section>
+
+    <section class="section" id="plannerWorkspace" style="padding-top:40px;">
+      <div class="container">
+        <div class="step-tabs" id="plannerStepTabs"></div>
+        <div class="workspace-layout">
+          <div id="plannerStepContent"></div>
+          <aside class="sticky-sidebar" id="budgetSidebar"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/images.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/transport.js" defer></script>
+  <script src="js/hotels.js" defer></script>
+  <script src="js/rentals.js" defer></script>
+  <script src="js/itinerary.js" defer></script>
+  <script src="js/budget.js" defer></script>
+  <script src="js/food.js" defer></script>
+  <script src="js/maps.js" defer></script>
+  <script src="js/weather.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+  <script src="js/trip-form.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
